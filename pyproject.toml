@@ -32,7 +32,7 @@ dependencies = [
     "python-dotenv==1.2.4",
     "requests==2.34.2",
     "requests_pkcs12==1.27",
-    "zeep==4.3.3",
+    "zeep==5.0.0",
     "liboqs-python @ git+https://github.com/open-quantum-safe/liboqs-python.git@9ab93b648e0253087f3c627af3674c058ede391b"
 ]
 
