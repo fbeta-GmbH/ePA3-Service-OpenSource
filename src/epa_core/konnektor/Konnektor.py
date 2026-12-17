@@ -1,3 +1,4 @@
+import sys
 from typing import Optional
 import requests
 import base64
@@ -179,16 +180,18 @@ class Konnektor:
         return card, card_certificate
 
 
-    def get_cards(self)->str:
+    def get_cards(self, card_type: str = "SMC-B") -> str:
         """
-        Query the Konnektor for available cards and retrieve the SMC-B card handle.
-        
+        Query the Konnektor and retrieve the handle for the requested card type.
+
+        Args:
+            card_type (str): Card type to retrieve. Defaults to "SMC-B".
+
         Returns:
-            str: Handle of the SMC-B card
-            
+            str: Handle of the requested card type
+
         Raises:
-            ValueError: If no SMC-B card is found
-            requests.exceptions.RequestException: If the Konnektor request fails
+            KonnektorException: If the request fails or the card type is not found
         """
         try:
             logger.info("Getting cards")
@@ -219,17 +222,17 @@ class Konnektor:
                     error_code=ErrorCodes.CARD_NOT_FOUND,
                 )
             
-            # Extract the SMC-B card handle
+            # Extract the requested card handle
             if parsed_response.get('Cards') is not None:
                 for card in parsed_response.get('Cards', {}).get('Card', []):
-                    if card['CardType'] == "SMC-B":
+                    if card['CardType'] == card_type:
                         card_handle = card['CardHandle']
                         logger.debug("CardHandle: %s", card_handle)
                         if card_handle is not None:
                             return card_handle
 
             raise CardException(
-                message="No SMC-B card found. Is the card inserted and the connection to the terminal established?",
+                message=f"No {card_type} card found. Is the card inserted and the connection to the terminal established?",
                 error_code=ErrorCodes.CARD_NOT_FOUND,
             )
         
