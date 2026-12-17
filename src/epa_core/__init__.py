@@ -6,10 +6,9 @@ from pathlib import Path
 import os
 
 _PACKAGE_DIR = Path(__file__).resolve().parent
-_PROJECT_ROOT = _PACKAGE_DIR.parent.parent
 TEMP_DIR: Path = Path(os.environ.get("EPA_TEMP_DIR", _PACKAGE_DIR / "tmp"))
 DATA_DIR: Path = _PACKAGE_DIR / "data"
-USER_CONFIG_DIR: Path = Path(os.environ.get("USER_CONFIG_DIR", _PROJECT_ROOT / "config"))
+USER_CONFIG_DIR: Path = Path(os.environ.get("USER_CONFIG_DIR", Path.cwd() / "config"))
 
 
 def bootstrap_environment(user_config_dir: str | Path | None = None, *, require_env_file: bool = True) -> Path:
