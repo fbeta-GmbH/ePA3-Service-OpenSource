@@ -26,7 +26,7 @@ dependencies = [
     "jwcrypto==1.6.4",
     "lxml==6.2.1",
     "pydantic==2.14.4",
-    "pyhanko-certvalidator==0.33.1",
+    "pyhanko-certvalidator==0.33.2",
     "pyjson5==2.1.0",
     "pymtom_xop==0.0.2",
     "python-dotenv==1.2.4",
